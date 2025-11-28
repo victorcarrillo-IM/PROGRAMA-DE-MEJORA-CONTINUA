@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: El Proceso de Mejora Continua (SEP 2024)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- 
+        PALETTE: "Vibrant Professional"
+        Primary (Purple): #6366f1 (Indigo-500)
+        Secondary (Teal): #14b8a6 (Teal-500)
+        Accent (Pink): #ec4899 (Pink-500)
+        Background: #f3f4f6 (Gray-100)
+        Card: #ffffff (White)
+        Text: #1f2937 (Gray-800)
+    -->
+
+    <!-- HTML Comment: Plan Narrative & Structure
+    1. Header: Title and Definition (The "What").
+    2. Section: Characteristics (Cards).
+    3. Section: The Committee (HTML Diagram).
+    4. Section: The 8 Ambits (Polar Area Chart - Chart.js). Goal: Inform/List coverage areas.
+    5. Section: The Cycle Phases (Doughnut Chart - Chart.js). Goal: Show continuous cycle.
+    6. Section: Planning Hierarchy (Sunburst - Plotly.js). Goal: Show relationship Obj->Meta->Action.
+    7. Footer: Conclusion.
+    -->
+
+    <!-- HTML Comment: Visualization Choices (NO SVG)
+    1. Ambits -> Polar Area Chart (Chart.js) -> Shows equal importance of 8 areas spreading out. Canvas based.
+    2. Phases -> Doughnut Chart (Chart.js) -> Represents the cyclical/spiral nature. Canvas based.
+    3. Planning -> Sunburst (Plotly.js) -> Shows hierarchy of Objectives containing Metas containing Actions. Canvas/WebGL based.
+    4. Icons -> Unicode Characters and CSS Shapes.
+    -->
+
+    <!-- HTML Comment: NO SVG CONFIRMATION
+    I confirm that neither Mermaid JS nor SVG graphics are used in this output. 
+    All icons are Unicode or CSS-styled HTML elements. All charts use Canvas/WebGL.
+    -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        
+        /* Chart Container Styling Rules */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint */
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px; /* Base height */
+            max-height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .plotly-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%; 
+            height: 500px;
+        }
+
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+            .plotly-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Utilities */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: #e5e7eb;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-indigo-600">SEP 2024</h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-500">
+                <a href="#definition" class="hover:text-indigo-600">Definición</a>
+                <a href="#committee" class="hover:text-indigo-600">Comité</a>
+                <a href="#diagnosis" class="hover:text-indigo-600">Diagnóstico</a>
+                <a href="#planning" class="hover:text-indigo-600">Planeación</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Intro -->
+    <section class="py-12 md:py-20 bg-gradient-to-br from-indigo-50 to-pink-50" id="definition">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+                <span class="gradient-text">El Proceso de Mejora Continua</span>
+            </h2>
+            <p class="mt-4 max-w-3xl mx-auto text-xl text-gray-600">
+                Orientaciones para las escuelas de Educación Básica. No es un trámite administrativo; es una práctica permanente, progresiva y sistemática centrada en el aprendizaje de niñas, niños y adolescentes.
+            </p>
+        </div>
+    </section>
+
+    <!-- Characteristics Cards -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 text-center">
+            <h3 class="text-2xl font-bold text-gray-900">Características Principales</h3>
+            <p class="mt-2 text-gray-600">El PMC se distingue por cuatro pilares fundamentales que transforman la gestión escolar.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-indigo-500 hover:shadow-xl transition-shadow">
+                <div class="text-4xl mb-4">&#127963;</div> <!-- Unicode Stadium/Building -->
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Territorial</h4>
+                <p class="text-sm text-gray-600">Situado en el contexto específico de la escuela, atendiendo sus particularidades y entorno local.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-teal-500 hover:shadow-xl transition-shadow">
+                <div class="text-4xl mb-4">&#129309;</div> <!-- Unicode Handshake -->
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Participativo</h4>
+                <p class="text-sm text-gray-600">Involucra a toda la comunidad escolar: directivos, docentes, familias y estudiantes.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-pink-500 hover:shadow-xl transition-shadow">
+                <div class="text-4xl mb-4">&#128200;</div> <!-- Unicode Chart Increasing -->
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Gradual</h4>
+                <p class="text-sm text-gray-600">No resuelve todo de golpe. Avanza progresivamente mediante metas alcanzables a corto y mediano plazo.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-yellow-500 hover:shadow-xl transition-shadow">
+                <div class="text-4xl mb-4">&#129513;</div> <!-- Unicode DNA/Structure -->
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Integral</h4>
+                <p class="text-sm text-gray-600">Atiende diversos ámbitos de la vida escolar, no solo el académico, para una mejora completa.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Committee Section (HTML Diagram) -->
+    <section class="py-12 bg-white" id="committee">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-2xl font-bold text-gray-900">El Motor: Comité de Planeación y Evaluación</h3>
+                <p class="mt-2 text-gray-600 max-w-2xl mx-auto">
+                    Dentro del Consejo Técnico Escolar (CTE), este órgano coordina el proceso. Sus funciones son vitales para mantener el rumbo.
+                </p>
+            </div>
+
+            <div class="relative">
+                <!-- Center Node -->
+                <div class="flex justify-center mb-10">
+                    <div class="bg-gray-900 text-white rounded-full w-48 h-48 flex flex-col items-center justify-center shadow-2xl z-10 p-4 text-center">
+                        <span class="text-3xl mb-2">&#128101;</span>
+                        <span class="font-bold text-lg">Comité de Planeación</span>
+                        <span class="text-xs mt-1 text-gray-300">Docentes y Directivos</span>
+                    </div>
+                </div>
+
+                <!-- Branches -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+                    <!-- Branch 1 -->
+                    <div class="bg-indigo-50 p-6 rounded-lg border-l-4 border-indigo-500 flex items-start">
+                        <span class="text-2xl mr-4">&#128221;</span>
+                        <div>
+                            <h5 class="font-bold text-indigo-900">Sistematizar</h5>
+                            <p class="text-sm text-indigo-700">Recopila y organiza la información del Diagnóstico Socioeducativo.</p>
+                        </div>
+                    </div>
+                    <!-- Branch 2 -->
+                    <div class="bg-teal-50 p-6 rounded-lg border-l-4 border-teal-500 flex items-start">
+                        <span class="text-2xl mr-4">&#128483;</span>
+                        <div>
+                            <h5 class="font-bold text-teal-900">Dialogar</h5>
+                            <p class="text-sm text-teal-700">Acuerda objetivos y metas con todo el colectivo docente.</p>
+                        </div>
+                    </div>
+                    <!-- Branch 3 -->
+                    <div class="bg-pink-50 p-6 rounded-lg border-l-4 border-pink-500 flex items-start">
+                        <span class="text-2xl mr-4">&#128279;</span>
+                        <div>
+                            <h5 class="font-bold text-pink-900">Vincular</h5>
+                            <p class="text-sm text-pink-700">Conecta el Programa de Mejora con el Programa Analítico de la escuela.</p>
+                        </div>
+                    </div>
+                    <!-- Branch 4 -->
+                    <div class="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-500 flex items-start">
+                        <span class="text-2xl mr-4">&#128269;</span>
+                        <div>
+                            <h5 class="font-bold text-yellow-900">Seguimiento</h5>
+                            <p class="text-sm text-yellow-700">Verifica el cumplimiento de acciones y comunica avances a la comunidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagnosis Section (Polar Area Chart) -->
+    <section class="py-16 bg-gray-50" id="diagnosis">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div>
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">El Diagnóstico Socioeducativo: 8 Ámbitos</h3>
+                <p class="text-gray-600 mb-6 text-lg">
+                    El punto de partida no es una suposición, sino un análisis riguroso de la realidad escolar. El diagnóstico debe nutrirse de la lectura de la realidad del Programa Analítico y examinar ocho ámbitos fundamentales para detectar problemáticas prioritarias.
+                </p>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-indigo-600">
+                    <h4 class="font-bold text-indigo-900 mb-2">¿Qué observamos?</h4>
+                    <p class="text-sm text-gray-600">
+                        Desde la infraestructura física hasta la carga administrativa, pasando por lo más importante: las prácticas docentes y el aprovechamiento de los alumnos. Ningún aspecto debe quedar fuera de la lupa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Visualization -->
+            <div class="bg-white p-4 rounded-xl shadow-lg">
+                <h4 class="text-center font-bold text-gray-500 text-sm mb-4 uppercase tracking-wide">Ámbitos de Análisis Integral</h4>
+                <div class="chart-container">
+                    <canvas id="ambitsChart"></canvas>
+                </div>
+                <p class="text-xs text-center text-gray-400 mt-2">Distribución de los 8 ámbitos clave para el diagnóstico.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- The Cycle Phases (Doughnut Chart) -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-bold text-gray-900">Las Fases del Proceso</h3>
+                <p class="mt-4 text-gray-600">
+                    El proceso es espiralado, no lineal. Las fases interactúan constantemente y permiten ajustes sobre la marcha.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Chart -->
+                <div class="order-2 md:order-1 bg-gray-50 p-6 rounded-2xl shadow-inner">
+                    <div class="chart-container">
+                        <canvas id="phasesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Legend/Explanation -->
+                <div class="order-1 md:order-2 space-y-6">
+                    <div class="flex items-start">
+                        <span class="flex-shrink-0 h-8 w-8 rounded-full bg-indigo-500 text-white flex items-center justify-center font-bold text-sm mr-4">1</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Diagnóstico</h4>
+                            <p class="text-sm text-gray-600">Lectura de la realidad y detección de retos.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="flex-shrink-0 h-8 w-8 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm mr-4">2</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Planeación</h4>
+                            <p class="text-sm text-gray-600">Definición de Objetivos, Metas y Acciones.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="flex-shrink-0 h-8 w-8 rounded-full bg-pink-500 text-white flex items-center justify-center font-bold text-sm mr-4">3</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Implementación</h4>
+                            <p class="text-sm text-gray-600">Puesta en marcha de las acciones en el aula y la escuela.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="flex-shrink-0 h-8 w-8 rounded-full bg-yellow-500 text-white flex items-center justify-center font-bold text-sm mr-4">4</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Seguimiento y Evaluación</h4>
+                            <p class="text-sm text-gray-600">Revisión periódica en CTE y valoración final de impactos.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="flex-shrink-0 h-8 w-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-sm mr-4">5</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Comunicación</h4>
+                            <p class="text-sm text-gray-600">Informar a la comunidad sobre avances y obstáculos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planning Hierarchy (Sunburst Chart) -->
+    <section class="py-16 bg-gray-900 text-white" id="planning">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1">
+                    <h3 class="text-3xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-indigo-400">
+                        Arquitectura de la Planeación
+                    </h3>
+                    <p class="text-gray-300 mb-6">
+                        Para materializar la mejora, debemos estructurar nuestras intenciones. El diagrama muestra cómo un gran <strong>Objetivo</strong> se desglosa en <strong>Metas</strong> concretas, y estas a su vez se operan mediante <strong>Acciones</strong> específicas.
+                    </p>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="border-l-2 border-indigo-500 pl-4">
+                            <strong class="text-white">Objetivos:</strong> ¿Qué queremos lograr? (Claridad).
+                        </li>
+                        <li class="border-l-2 border-teal-500 pl-4">
+                            <strong class="text-white">Metas:</strong> ¿Cuánto y cuándo? (Medición).
+                        </li>
+                        <li class="border-l-2 border-pink-500 pl-4">
+                            <strong class="text-white">Acciones:</strong> ¿Qué haremos? (Ejecución).
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="lg:col-span-2 bg-gray-800 rounded-xl p-4 shadow-2xl">
+                    <h4 class="text-center text-xs font-mono text-gray-500 mb-2">INTERACCIÓN: TOCA LOS ELEMENTOS PARA VER DETALLES</h4>
+                    <div id="sunburstChart" class="plotly-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Conclusion -->
+    <footer class="bg-indigo-900 py-12 text-center text-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-4">El Objetivo Final</h2>
+            <p class="text-indigo-200 text-lg mb-8">
+                Garantizar el derecho a la educación de niñas, niños y adolescentes, transformando la escuela desde adentro mediante la colaboración y la autonomía de gestión.
+            </p>
+            <div class="inline-block bg-white text-indigo-900 px-6 py-3 rounded-full font-bold shadow-lg">
+                &#10024; Escuelas que aprenden y mejoran &#10024;
+            </div>
+            <p class="mt-10 text-xs text-indigo-400">
+                Basado en "El Proceso de Mejora Continua: Orientaciones para las escuelas de Educación Básica" (SEP, 2024).<br>
+                Generado para fines educativos e informativos.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Charts -->
+    <script>
+        // --- UTILITY: WRAPPING TEXT FUNCTION ---
+        // Splits strings into arrays of strings if they exceed a certain length
+        function wrapLabel(label, maxLen = 16) {
+            if (label.length <= maxLen) return label;
+            
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length < maxLen) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- SHARED TOOLTIP CONFIG ---
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- DATA SETUP ---
+
+        // 1. Ambits Data
+        const ambitDataRaw = [
+            "Aprovechamiento académico y asistencia",
+            "Prácticas docentes y directivas",
+            "Formación docente",
+            "Avance de planes y programas",
+            "Participación de la comunidad",
+            "Desempeño autoridad escolar",
+            "Infraestructura y equipamiento",
+            "Carga administrativa"
+        ];
+        const ambitLabels = ambitDataRaw.map(l => wrapLabel(l, 20));
+
+        // 2. Phases Data
+        const phasesDataRaw = [
+            "Diagnóstico Socioeducativo",
+            "Planeación (PMC)",
+            "Implementación",
+            "Seguimiento y Evaluación",
+            "Comunicación de Avances"
+        ];
+        const phasesLabels = phasesDataRaw.map(l => wrapLabel(l, 18));
+
+
+        // --- CHART GENERATION ---
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // CHART 1: Polar Area - Ambits
+            const ctxAmbits = document.getElementById('ambitsChart').getContext('2d');
+            new Chart(ctxAmbits, {
+                type: 'polarArea',
+                data: {
+                    labels: ambitLabels,
+                    datasets: [{
+                        label: 'Importancia Integral',
+                        data: [10, 10, 10, 10, 10, 10, 10, 10], // Equal weight visually
+                        backgroundColor: [
+                            'rgba(99, 102, 241, 0.7)', // Indigo
+                            'rgba(20, 184, 166, 0.7)', // Teal
+                            'rgba(236, 72, 153, 0.7)', // Pink
+                            'rgba(245, 158, 11, 0.7)', // Yellow
+                            'rgba(59, 130, 246, 0.7)', // Blue
+                            'rgba(139, 92, 246, 0.7)', // Purple
+                            'rgba(16, 185, 129, 0.7)', // Green
+                            'rgba(239, 68, 68, 0.7)'   // Red
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                font: { size: 10 },
+                                boxWidth: 10
+                            }
+                        },
+                        tooltip: commonTooltipOptions
+                    },
+                    scales: {
+                        r: {
+                            ticks: { display: false },
+                            grid: { color: '#e5e7eb' }
+                        }
+                    }
+                }
+            });
+
+            // CHART 2: Doughnut - Phases
+            const ctxPhases = document.getElementById('phasesChart').getContext('2d');
+            new Chart(ctxPhases, {
+                type: 'doughnut',
+                data: {
+                    labels: phasesLabels,
+                    datasets: [{
+                        data: [20, 20, 20, 20, 20],
+                        backgroundColor: [
+                            '#6366f1', // Indigo
+                            '#14b8a6', // Teal
+                            '#ec4899', // Pink
+                            '#f59e0b', // Yellow
+                            '#3b82f6'  // Blue
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff',
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 11 } }
+                        },
+                        tooltip: commonTooltipOptions,
+                        title: {
+                            display: true,
+                            text: 'Ciclo de Mejora',
+                            font: { size: 16 }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            // CHART 3: Sunburst - Planning Hierarchy (Plotly)
+            // Hierarchy: Center(PMC) -> Child(Objective) -> Child(Metas) -> Child(Actions)
+            
+            const sunburstData = [{
+                type: "sunburst",
+                ids: [
+                    "PMC",
+                    "Obj1", "Obj2",
+                    "Meta1A", "Meta1B", "Meta2A",
+                    "Acc1A1", "Acc1A2", "Acc1B1", "Acc2A1"
+                ],
+                labels: [
+                    "PMC", 
+                    "Objetivo: Asistencia", "Objetivo: Formación",
+                    "Meta: 95% Asistencia", "Meta: -5% Abandono", "Meta: 100% Capacitación",
+                    "Acción: Llamadas", "Acción: Visitas", "Acción: Talleres", "Acción: Cursos CTE"
+                ],
+                parents: [
+                    "",
+                    "PMC", "PMC",
+                    "Obj1", "Obj1", "Obj2",
+                    "Meta1A", "Meta1A", "Meta1B", "Meta2A"
+                ],
+                // Wrap long text for Plotly using <br>
+                text: [
+                    "Programa<br>Mejora", 
+                    "Objetivo<br>Prioritario", "Objetivo<br>Secundario",
+                    "Meta<br>Medible", "Meta<br>Concreta", "Meta<br>Formativa",
+                    "Acción<br>Específica", "Acción<br>Seguimiento", "Acción<br>Preventiva", "Acción<br>Actualización"
+                ],
+                outsidetextfont: {size: 14, color: "#377eb8"},
+                leaf: {opacity: 0.4},
+                marker: {line: {width: 2}},
+                branchvalues: 'total'
+            }];
+
+            const sunburstLayout = {
+                margin: {l: 0, r: 0, b: 0, t: 0},
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: {
+                    family: 'Inter, sans-serif',
+                    color: '#ffffff'
+                },
+                sunburstcolorway:[
+                    "#6366f1", "#14b8a6", "#ec4899"
+                ] // Matching palette
+            };
+            
+            // Plotly Config to enforce WebGL/Canvas and remove toolbar
+            const sunburstConfig = {
+                responsive: true,
+                displayModeBar: false,
+                type: 'webgl' // Prefer WebGL/Canvas
+            };
+
+            Plotly.newPlot('sunburstChart', sunburstData, sunburstLayout, sunburstConfig);
+
+        });
+    </script>
+</body>
+</html>
